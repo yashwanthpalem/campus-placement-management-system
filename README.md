@@ -1,53 +1,82 @@
-# Campus Placement Management System - Version 4.0
+# Campus Placement Management System
 
-A console-based Java + MySQL application for managing students, companies, placement eligibility and applications.
+A console-based Java and MySQL application for managing students, companies, placement eligibility, applications, and placement statistics.
 
-## Version 4 improvements
-- Section-based navigation: Student, Company and Placement Management stay open until the user chooses Exit.
-- Dedicated Student Details view.
-- Dedicated Company Details view.
-- Compact company directory that avoids long-line branch wrapping.
-- Percentage symbols shown consistently for 10th/12th criteria.
-- Branch selection menus instead of free-text student branches.
-- Multiple branch selection when adding a company.
-- Fixed-width eligibility result boxes.
-- Terminal-safe symbols: `[OK]`, `[ERROR]`, `[WARNING]`, `->` instead of fragile Unicode symbols.
-- Enhanced Placement Dashboard with total students, companies, applications, selected students and placement rate.
-- Company-wise applicant, shortlisted and selected summary.
-- Existing V3 selective multi-field editing and before/after preview retained.
-- Aggregate student validation and duplicate-email validation retained.
+## Features
 
-## Technology
-- Java 17+ / JDK 21 compatible
+### Student Management
+- View all students
+- Add new students
+- Edit selected student fields
+- Delete students
+- Search students by name, email, or branch
+- View detailed student information
+- Validate CGPA, percentages, backlogs, and email
+- Prevent duplicate student emails
+
+### Company Management
+- View registered companies
+- Add new companies
+- View detailed company information
+- Select multiple eligible branches
+- Define company-specific eligibility criteria
+
+### Placement Management
+- Check student eligibility for companies
+- Display reasons when a student is not eligible
+- Apply for eligible companies
+- Prevent duplicate applications
+- View all applications
+- Update application status
+- Track Applied, Shortlisted, Selected, and Rejected applications
+
+### Placement Dashboard
+- Total students
+- Total companies
+- Total applications
+- Selected students
+- Placement rate
+- Company-wise applicant statistics
+- Shortlisted and selected candidate counts
+
+## Technologies Used
+
+- Java 21
 - JDBC
 - MySQL
 - MySQL Connector/J 9.4.0
-- OOP + DAO + Service-layer structure
+- Maven
+- Object-Oriented Programming
+- DAO and Service-layer architecture
 
-## Database warning
-The existing `campus_placement` database can be reused. **Do not run `schema.sql` again on your working database**, because the sample schema contains DROP TABLE statements and will remove existing records.
+## Project Structure
 
-## Database connection
-Open:
-`src/main/java/com/campusplacement/util/DBConnection.java`
+```text
+src/
+└── main/
+    ├── java/
+    │   └── com/campusplacement/
+    │       ├── Main.java
+    │       ├── dao/
+    │       │   ├── ApplicationDAO.java
+    │       │   ├── CompanyDAO.java
+    │       │   └── StudentDAO.java
+    │       ├── model/
+    │       │   ├── Company.java
+    │       │   ├── DashboardSummary.java
+    │       │   ├── EligibilityResult.java
+    │       │   └── Student.java
+    │       ├── service/
+    │       │   ├── EligibilityService.java
+    │       │   └── PlacementService.java
+    │       ├── ui/
+    │       │   └── ConsoleUI.java
+    │       └── util/
+    │           └── DBConnection.java
+    │
+    └── resources/
+        └── schema.sql
 
-Keep the working connection details configured for your MySQL installation. The expected project database is `campus_placement`.
-
-## Running in VS Code
-1. Open this folder in VS Code.
-2. Ensure MySQL Server is running.
-3. Ensure `DBConnection.java` contains your working username/password.
-4. Open `src/main/java/com/campusplacement/Main.java`.
-5. Click Run.
-
-Maven is included in `pom.xml`, but the project can be run through the Java extension in VS Code as in the earlier versions.
-
-## Suggested interview topics
-Be able to explain:
-- OOP structure and why DAO/service layers were separated.
-- JDBC connection and PreparedStatement.
-- SQL joins, aggregation and foreign keys.
-- Eligibility rule evaluation.
-- Duplicate application prevention.
-- Multi-field editing and validation.
-- Placement dashboard SQL aggregation.
+pom.xml
+README.md
+.gitignore
