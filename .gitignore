@@ -1,0 +1,21 @@
+# Java build files
+target/
+*.class
+
+# IDE files
+.vscode/
+.idea/
+.settings/
+.project
+.classpath
+
+# Logs
+*.log
+
+# Environment/configuration files
+.env
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
